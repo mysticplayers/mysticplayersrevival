@@ -1,0 +1,1719 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+
+<title>Mystic Players Revival | Community Theatre</title>
+<meta name="description" content="Mystic Players Revival is a nonprofit community theatre organization in Medford, Massachusetts. Reviving Dreams, One Performance At A Time.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #38b8df;
+  --blue-dark: #168db5;
+  --blue-light: #eaf9fd;
+  --ink: #18232c;
+  --muted: #6d7b85;
+  --white: #ffffff;
+  --border: #e8edf0;
+  --shadow: 0 12px 40px rgba(20, 54, 70, .09);
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: var(--blue-dark);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 15px;
+}
+
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(34px, 5vw, 51px);
+  line-height: 1.15;
+  margin-bottom: 17px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 25px;
+  border-radius: 4px;
+  background: var(--blue);
+  color: white;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: 1px solid var(--blue);
+  transition: .3s ease;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--blue-dark);
+  border-color: var(--blue-dark);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: white;
+  border-color: rgba(255,255,255,.8);
+}
+
+.btn-outline:hover {
+  background: white;
+  color: var(--ink);
+  border-color: white;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,.97);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+}
+
+.navbar {
+  width: min(1280px, 92%);
+  margin: auto;
+  min-height: 84px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.logo-mark {
+  width: 45px;
+  height: 45px;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.logo-text strong {
+  display: block;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo-text span {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-top: 3px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  list-style: none;
+}
+
+.nav-links > li {
+  position: relative;
+}
+
+.nav-links > li > a,
+.dropdown-toggle {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  transition: .2s;
+}
+
+.nav-links > li > a:hover,
+.dropdown-toggle:hover {
+  color: var(--blue-dark);
+}
+
+.dropdown-toggle {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dropdown-toggle::after {
+  content: "⌄";
+  font-size: 15px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: -15px;
+  padding-top: 17px;
+  width: 210px;
+  display: none;
+}
+
+.dropdown-inner {
+  background: white;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.dropdown a {
+  display: block;
+  padding: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.dropdown a:hover {
+  color: var(--blue-dark);
+  background: var(--blue-light);
+}
+
+.nav-item:hover .dropdown,
+.nav-item:focus-within .dropdown {
+  display: block;
+}
+
+.nav-cta {
+  padding: 12px 19px;
+  background: var(--blue);
+  color: white !important;
+  border-radius: 4px;
+}
+
+.nav-cta:hover {
+  background: var(--blue-dark);
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 27px;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+/* =========================
+   HERO SLIDESHOW
+========================= */
+
+.hero {
+  height: min(730px, 78vh);
+  min-height: 550px;
+  position: relative;
+  overflow: hidden;
+  background: #15242c;
+  color: white;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease, visibility 1.2s;
+  background-size: cover;
+  background-position: center;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero-slide::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(9, 22, 30, .88) 0%,
+    rgba(9, 22, 30, .62) 48%,
+    rgba(9, 22, 30, .12) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: 750px;
+}
+
+.hero-kicker {
+  color: #80dafa;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(44px, 7vw, 83px);
+  line-height: 1.08;
+  font-weight: 600;
+  margin-bottom: 25px;
+}
+
+.hero h1 span {
+  color: #80dafa;
+}
+
+.hero-content p {
+  max-width: 520px;
+  color: rgba(255,255,255,.85);
+  font-size: 16px;
+  line-height: 1.9;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-bottom {
+  position: absolute;
+  z-index: 5;
+  bottom: 32px;
+  left: 5%;
+  right: 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-location {
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.8);
+}
+
+.slide-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.slide-dot {
+  height: 4px;
+  width: 28px;
+  border: 0;
+  background: rgba(255,255,255,.4);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.slide-dot.active {
+  width: 55px;
+  background: var(--blue);
+}
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+}
+
+.intro-image {
+  position: relative;
+  min-height: 430px;
+}
+
+.intro-image img {
+  height: 430px;
+  border-radius: 4px;
+}
+
+.intro-image::after {
+  content: "";
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 5px solid var(--blue);
+  right: -18px;
+  bottom: -18px;
+  z-index: -1;
+}
+
+.intro-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(35px, 4vw, 49px);
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.intro-copy h2 span {
+  color: var(--blue-dark);
+}
+
+.intro-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  margin-bottom: 18px;
+}
+
+.intro-copy .btn {
+  margin-top: 12px;
+}
+
+/* =========================
+   FEATURED PRODUCTION
+========================= */
+
+.featured {
+  background: var(--blue-light);
+}
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.1fr;
+  align-items: center;
+  gap: 80px;
+}
+
+.featured-poster {
+  max-width: 420px;
+  margin: auto;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.featured-poster img {
+  aspect-ratio: 3 / 4;
+}
+
+.featured-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 54px);
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.featured-copy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 20px;
+}
+
+.event-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.meta-item {
+  background: white;
+  border: 1px solid #d9eef5;
+  padding: 13px 16px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* =========================
+   PRODUCTION GALLERY
+========================= */
+
+.gallery-section {
+  background: white;
+}
+
+.gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+}
+
+.production-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.production-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  overflow: hidden;
+  transition: transform .35s, box-shadow .35s;
+}
+
+.production-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow);
+}
+
+.production-card img {
+  aspect-ratio: 4 / 5;
+  transition: transform .5s;
+}
+
+.production-card:hover img {
+  transform: scale(1.035);
+}
+
+.production-image {
+  overflow: hidden;
+  background: var(--blue-light);
+}
+
+.production-info {
+  padding: 21px;
+}
+
+.production-info small {
+  color: var(--blue-dark);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.production-info h3 {
+  font-family: var(--serif);
+  font-size: 23px;
+  margin: 9px 0;
+}
+
+.production-info p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.production-link {
+  display: inline-block;
+  color: var(--blue-dark);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 16px;
+}
+
+/* =========================
+   UPCOMING EVENTS
+========================= */
+
+.events-section {
+  background: #f8fbfc;
+}
+
+.event-list {
+  display: grid;
+  gap: 15px;
+}
+
+.event-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 25px 30px;
+  display: grid;
+  grid-template-columns: 100px 1fr auto;
+  align-items: center;
+  gap: 30px;
+  border-radius: 4px;
+  transition: .3s;
+}
+
+.event-card:hover {
+  border-color: var(--blue);
+  transform: translateX(5px);
+}
+
+.event-date {
+  text-align: center;
+  border-right: 1px solid var(--border);
+  padding-right: 20px;
+}
+
+.event-date strong {
+  display: block;
+  color: var(--blue-dark);
+  font-family: var(--serif);
+  font-size: 34px;
+}
+
+.event-date span {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.event-details h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  margin-bottom: 7px;
+}
+
+.event-details p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================
+   GET INVOLVED
+========================= */
+
+.involved {
+  background: var(--ink);
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.involved::before,
+.involved::after {
+  content: "";
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(56,184,223,.2);
+  border-radius: 50%;
+}
+
+.involved::before {
+  left: -100px;
+  top: -100px;
+}
+
+.involved::after {
+  right: -100px;
+  bottom: -120px;
+}
+
+.involved-content {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: auto;
+}
+
+.involved h2 {
+  font-family: var(--serif);
+  font-size: clamp(35px, 5vw, 53px);
+  margin-bottom: 20px;
+}
+
+.involved p {
+  color: rgba(255,255,255,.72);
+  line-height: 1.9;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.involved-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   NEWSLETTER
+========================= */
+
+.newsletter {
+  background: var(--blue-light);
+  padding: 80px 0;
+}
+
+.newsletter-content {
+  max-width: 680px;
+  margin: auto;
+  text-align: center;
+}
+
+.newsletter h2 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4vw, 44px);
+  margin-bottom: 15px;
+}
+
+.newsletter p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 25px;
+}
+
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  max-width: 540px;
+  margin: auto;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #cde7ef;
+  border-radius: 4px;
+  padding: 15px;
+  background: white;
+  font: inherit;
+  font-size: 13px;
+  outline: none;
+}
+
+.newsletter-form input:focus {
+  border-color: var(--blue);
+}
+
+.newsletter-status {
+  margin-top: 15px;
+  font-size: 12px;
+  color: var(--blue-dark);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+  background: #111c23;
+  color: white;
+  padding: 65px 0 25px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 45px;
+  padding-bottom: 45px;
+}
+
+.footer-brand p {
+  color: rgba(255,255,255,.6);
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 20px;
+  max-width: 270px;
+}
+
+.footer-column h4 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  color: #80dafa;
+}
+
+.footer-column a {
+  display: block;
+  font-size: 12px;
+  color: rgba(255,255,255,.65);
+  margin-bottom: 13px;
+  transition: .2s;
+}
+
+.footer-column a:hover {
+  color: white;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.12);
+  padding-top: 25px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  color: rgba(255,255,255,.45);
+  font-size: 10px;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+========================= */
+
+@media (max-width: 950px) {
+  .navbar {
+    min-height: 75px;
+  }
+
+  .mobile-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    position: absolute;
+    display: none;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 15px 5% 25px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 75px);
+    overflow-y: auto;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .nav-links > li {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links > li > a,
+  .dropdown-toggle {
+    font-size: 14px;
+  }
+
+  .dropdown {
+    display: none;
+    position: static;
+    width: 100%;
+    padding: 10px 0 0 15px;
+  }
+
+  .nav-item.open .dropdown {
+    display: block;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    width: fit-content;
+  }
+
+  .intro,
+  .featured-grid {
+    gap: 45px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: 70px 0;
+  }
+
+  .hero {
+    min-height: 600px;
+    height: 78vh;
+  }
+
+  .hero-slide::before {
+    background: rgba(9,22,30,.67);
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+  .intro,
+  .featured-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .intro-image {
+    min-height: 300px;
+    margin-right: 15px;
+  }
+
+  .intro-image img {
+    height: 320px;
+  }
+
+  .featured-poster {
+    max-width: 320px;
+  }
+
+  .production-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .production-info {
+    padding: 14px;
+  }
+
+  .production-info h3 {
+    font-size: 19px;
+  }
+
+  .gallery-header {
+    display: block;
+  }
+
+  .gallery-header .btn {
+    margin-top: 5px;
+  }
+
+  .event-card {
+    grid-template-columns: 65px 1fr;
+    gap: 15px;
+    padding: 20px 15px;
+  }
+
+  .event-date {
+    padding-right: 12px;
+  }
+
+  .event-date strong {
+    font-size: 27px;
+  }
+
+  .event-card > .btn {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 450px) {
+  .logo-text strong {
+    font-size: 12px;
+  }
+
+  .logo-text span {
+    font-size: 8px;
+  }
+
+  .logo-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .hero h1 {
+    font-size: 41px;
+  }
+
+  .hero-bottom {
+    bottom: 20px;
+  }
+
+  .production-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .production-card {
+    max-width: 350px;
+    margin: auto;
+    width: 100%;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 20px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVIGATION
+========================= -->
+
+<header>
+  <nav class="navbar">
+
+    <a href="#home" class="logo" aria-label="Mystic Players Revival home">
+      <div class="logo-mark">M</div>
+      <div class="logo-text">
+        <strong>Mystic Players Revival</strong>
+        <span>Community Theatre</span>
+      </div>
+    </a>
+
+    <button class="mobile-toggle" id="mobileToggle"
+      aria-label="Open navigation" aria-expanded="false">
+      ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+
+      <li><a href="#home">Home</a></li>
+
+      <li class="nav-item">
+        <button class="dropdown-toggle" aria-expanded="false">
+          About Us
+        </button>
+        <div class="dropdown">
+          <div class="dropdown-inner">
+            <a href="#about">Our Mission</a>
+            <a href="#about">Our History</a>
+            <a href="#footer">Contact Us</a>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#productions">Productions</a></li>
+
+      <li class="nav-item">
+        <button class="dropdown-toggle" aria-expanded="false">
+          2026–2027 Season
+        </button>
+        <div class="dropdown">
+          <div class="dropdown-inner">
+            <a href="#events">Upcoming Events</a>
+            <a href="#involved">Auditions</a>
+            <a href="#involved">Get Involved</a>
+            <a href="#involved">Donate</a>
+          </div>
+        </div>
+      </li>
+
+      <li><a href="#newsletter">Newsletter</a></li>
+
+      <li><a href="#involved" class="nav-cta">Get Involved</a></li>
+
+    </ul>
+  </nav>
+</header>
+
+
+<!-- =========================
+     HERO SLIDESHOW
+========================= -->
+
+<section class="hero" id="home">
+
+  <div class="hero-slide active"
+    style="background-image:url('https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="hero-slide"
+    style="background-image:url('https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="hero-slide"
+    style="background-image:url('https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=2000&q=85')">
+  </div>
+
+  <div class="container hero-content">
+    <span class="hero-kicker">Mystic Players Revival · Medford, MA</span>
+
+    <h1>
+      Reviving Theatre.<br>
+      Rebuilding Community.<br>
+      <span>Defying the Ordinary.</span>
+    </h1>
+
+    <p>
+      Bringing people together through the magic of live performance,
+      creative expression, and community theatre.
+    </p>
+
+    <div class="hero-buttons">
+      <a href="#productions" class="btn">Explore Our Productions</a>
+      <a href="#about" class="btn btn-outline">Discover Our Story</a>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <div class="hero-location">Medford, Massachusetts</div>
+    <div class="slide-controls" id="slideControls">
+      <button class="slide-dot active" aria-label="Slide 1"></button>
+      <button class="slide-dot" aria-label="Slide 2"></button>
+      <button class="slide-dot" aria-label="Slide 3"></button>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- =========================
+     ABOUT MPR
+========================= -->
+
+<section class="section" id="about">
+  <div class="container intro">
+
+    <div class="intro-image reveal">
+      <img
+        src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=1000&q=85"
+        alt="Theatrical stage and performance">
+    </div>
+
+    <div class="intro-copy reveal">
+      <span class="eyebrow">Who We Are</span>
+
+      <h2>
+        A Community Built on <span>Creativity.</span>
+      </h2>
+
+      <p>
+        Mystic Players Revival is a nonprofit community theatre
+        organization dedicated to bringing the performing arts
+        back to life in Medford, Massachusetts.
+      </p>
+
+      <p>
+        Inspired by the legacy of the original Mystic Players,
+        we believe theatre is more than a performance. It is
+        a place to connect, create, discover new talents, and
+        share stories with our community.
+      </p>
+
+      <p>
+        Whether on stage, behind the scenes, or in the audience,
+        there is a place for everyone at MPR.
+      </p>
+
+      <a href="#productions" class="btn">Discover MPR</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     FEATURED PRODUCTION
+========================= -->
+
+<section class="section featured" id="featured">
+  <div class="container featured-grid">
+
+    <div class="featured-poster reveal">
+      <!-- Replace with your actual production poster -->
+      <img
+        src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=850&q=85"
+        alt="Featured MPR production poster placeholder">
+    </div>
+
+    <div class="featured-copy reveal">
+      <span class="eyebrow">The 2026–2027 Season</span>
+
+      <h2>There's Always Something Happening at MPR.</h2>
+
+      <p>
+        From musical theatre and cabarets to special community
+        performances, our season celebrates creativity,
+        collaboration, and the joy of live theatre.
+      </p>
+
+      <p>
+        Stay tuned for our upcoming spring cabaret and
+        opportunities to join us on stage!
+      </p>
+
+      <div class="event-meta">
+        <div class="meta-item">Spring 2027</div>
+        <div class="meta-item">Medford, MA</div>
+        <div class="meta-item">Live Theatre</div>
+      </div>
+
+      <a href="#events" class="btn">Explore What's Coming</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     PRODUCTION GALLERY
+========================= -->
+
+<section class="section gallery-section" id="productions">
+  <div class="container">
+
+    <div class="gallery-header">
+      <div class="section-heading reveal">
+        <span class="eyebrow">The MPR Archives</span>
+        <h2>Stories We've Brought to Life.</h2>
+        <p>
+          Every production is a collaboration, every performance
+          a memory. Take a look at some of the shows that have
+          helped shape our journey.
+        </p>
+      </div>
+
+      <a href="#productions" class="btn">View All Productions</a>
+    </div>
+
+    <div class="production-grid">
+
+      <!-- PRODUCTION 1 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=85"
+            alt="Mean Girls production placeholder">
+        </div>
+        <div class="production-info">
+          <small>Fall 2026 · Musical</small>
+          <h3>Mean Girls</h3>
+          <p>Music Theatre International's high school edition.</p>
+          <span class="production-link">Mystic Players Revival</span>
+        </div>
+      </article>
+
+      <!-- PRODUCTION 2 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=85"
+            alt="Magic To Do Cabaret placeholder">
+        </div>
+        <div class="production-info">
+          <small>2026 · Cabaret</small>
+          <h3>Magic To Do</h3>
+          <p>A theatrical celebration of music, magic, and performance.</p>
+          <span class="production-link">Directed by Meghan Lynn Allen</span>
+        </div>
+      </article>
+
+      <!-- PRODUCTION 3 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=800&q=85"
+            alt="Spooky One Act Play Festival placeholder">
+        </div>
+        <div class="production-info">
+          <small>Fall 2025 · Festival</small>
+          <h3>Spooky One-Act Play Festival</h3>
+          <p>Six original plays celebrating the spooky season.</p>
+          <span class="production-link">Directed by Madison Sedlor</span>
+        </div>
+      </article>
+
+      <!-- PRODUCTION 4 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=85"
+            alt="Much Ado About Nothing placeholder">
+        </div>
+        <div class="production-info">
+          <small>Summer 2025 · Play</small>
+          <h3>Much Ado About Nothing</h3>
+          <p>Shakespeare's beloved comedy brought to life.</p>
+          <span class="production-link">Directed by Brian Triber</span>
+        </div>
+      </article>
+
+      <!-- PRODUCTION 5 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=85"
+            alt="Mystic Cabaret placeholder">
+        </div>
+        <div class="production-info">
+          <small>2025 · Cabaret</small>
+          <h3>The Mystic Cabaret</h3>
+          <p>A celebration of musical theatre and community talent.</p>
+          <span class="production-link">Mystic Players Revival</span>
+        </div>
+      </article>
+
+      <!-- PRODUCTION 6 -->
+      <article class="production-card reveal">
+        <div class="production-image">
+          <img
+            src="https://images.unsplash.com/photo-1507924538820-ede94a04019d?auto=format&fit=crop&w=800&q=85"
+            alt="Additional MPR production placeholder">
+        </div>
+        <div class="production-info">
+          <small>More from MPR</small>
+          <h3>More Stories to Come</h3>
+          <p>Our journey continues with more productions and performances.</p>
+          <span class="production-link">Stay Tuned</span>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     UPCOMING EVENTS
+========================= -->
+
+<section class="section events-section" id="events">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <span class="eyebrow">Mark Your Calendars</span>
+      <h2>What's Happening at MPR?</h2>
+      <p>
+        Stay connected with our upcoming performances,
+        auditions, and community events.
+      </p>
+    </div>
+
+    <div class="event-list">
+
+      <article class="event-card reveal">
+        <div class="event-date">
+          <strong>25</strong>
+          <span>January 2027</span>
+        </div>
+
+        <div class="event-details">
+          <h3>Spring Cabaret Auditions</h3>
+          <p>
+            Join us as we begin preparing for our next
+            theatrical cabaret!
+          </p>
+        </div>
+
+        <a href="#involved" class="btn">Audition Info</a>
+      </article>
+
+      <article class="event-card reveal">
+        <div class="event-date">
+          <strong>26</strong>
+          <span>January 2027</span>
+        </div>
+
+        <div class="event-details">
+          <h3>Spring Cabaret Auditions</h3>
+          <p>
+            Additional audition opportunity for our
+            upcoming spring production.
+          </p>
+        </div>
+
+        <a href="#involved" class="btn">Get Involved</a>
+      </article>
+
+      <article class="event-card reveal">
+        <div class="event-date">
+          <strong>APR</strong>
+          <span>2027</span>
+        </div>
+
+        <div class="event-details">
+          <h3>Spring Cabaret</h3>
+          <p>
+            A new season, new voices, and another opportunity
+            to celebrate live theatre together.
+            Performance dates to be announced.
+          </p>
+        </div>
+
+        <a href="#newsletter" class="btn">Stay Updated</a>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- =========================
+     GET INVOLVED
+========================= -->
+
+<section class="section involved" id="involved">
+  <div class="container involved-content reveal">
+
+    <span class="eyebrow">Your Place in the Spotlight</span>
+
+    <h2>There's a Place for You at MPR.</h2>
+
+    <p>
+      Whether you love performing, creating, volunteering,
+      or simply supporting the arts, we would love to have
+      you be part of the Mystic Players Revival family.
+    </p>
+
+    <div class="involved-buttons">
+      <!-- Replace # with your audition/signup URLs -->
+      <a href="mailto:mysticplayersrevival@gmail.com?subject=Audition%20Information"
+         class="btn">Audition With Us</a>
+
+      <a href="mailto:mysticplayersrevival@gmail.com?subject=Volunteer%20With%20MPR"
+         class="btn btn-outline">Volunteer</a>
+
+      <a href="mailto:mysticplayersrevival@gmail.com?subject=Support%20MPR"
+         class="btn btn-outline">Support MPR</a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     NEWSLETTER
+========================= -->
+
+<section class="newsletter" id="newsletter">
+  <div class="container newsletter-content reveal">
+
+    <span class="eyebrow">Stay in the Loop</span>
+
+    <h2>Never Miss a Moment.</h2>
+
+    <p>
+      Get updates on upcoming productions, auditions,
+      special events, and everything happening at
+      Mystic Players Revival.
+    </p>
+
+    <form class="newsletter-form" id="newsletterForm">
+      <input
+        type="email"
+        id="newsletterEmail"
+        placeholder="Enter your email address"
+        aria-label="Email address"
+        required>
+
+      <button type="submit" class="btn">Sign Me Up</button>
+    </form>
+
+    <div class="newsletter-status" id="newsletterStatus"
+      role="status" aria-live="polite"></div>
+
+  </div>
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer id="footer">
+  <div class="container">
+
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <a href="#home" class="logo">
+          <div class="logo-mark">M</div>
+          <div class="logo-text">
+            <strong>Mystic Players Revival</strong>
+            <span>Community Theatre</span>
+          </div>
+        </a>
+
+        <p>
+          Reviving Dreams, One Performance At A Time.
+          Bringing theatre, creativity, and community
+          together in Medford, Massachusetts.
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h4>Explore</h4>
+        <a href="#about">About Us</a>
+        <a href="#productions">Our Productions</a>
+        <a href="#events">Upcoming Events</a>
+        <a href="#involved">Auditions</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Get Involved</h4>
+        <a href="#involved">Volunteer</a>
+        <a href="#involved">Become a Member</a>
+        <a href="#involved">Donate</a>
+        <a href="#newsletter">Newsletter</a>
+      </div>
+
+      <div class="footer-column">
+        <h4>Connect</h4>
+        <a href="mailto:mysticplayersrevival@gmail.com">Email Us</a>
+        <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+        <a href="#home">Back to Top ↑</a>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="currentYear"></span> Mystic Players Revival Inc. All Rights Reserved.</span>
+      <span>A nonprofit community theatre organization · Medford, MA</span>
+    </div>
+
+  </div>
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+// MOBILE NAVIGATION
+
+const mobileToggle = document.getElementById("mobileToggle");
+const navLinks = document.getElementById("navLinks");
+
+mobileToggle.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  mobileToggle.setAttribute("aria-expanded", isOpen);
+  mobileToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+// MOBILE DROPDOWNS
+
+document.querySelectorAll(".dropdown-toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const parent = button.closest(".nav-item");
+    const isOpen = parent.classList.toggle("open");
+    button.setAttribute("aria-expanded", isOpen);
+  });
+});
+
+// CLOSE MOBILE MENU AFTER NAVIGATION
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    mobileToggle.setAttribute("aria-expanded", "false");
+    mobileToggle.textContent = "☰";
+  });
+});
+
+// HERO SLIDESHOW
+
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".slide-dot");
+
+let currentSlide = 0;
+let slideTimer;
+
+function showSlide(index) {
+  slides[currentSlide].classList.remove("active");
+  dots[currentSlide].classList.remove("active");
+
+  currentSlide = index;
+
+  slides[currentSlide].classList.add("active");
+  dots[currentSlide].classList.add("active");
+}
+
+function nextSlide() {
+  const next = (currentSlide + 1) % slides.length;
+  showSlide(next);
+}
+
+function startSlideshow() {
+  clearInterval(slideTimer);
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    slideTimer = setInterval(nextSlide, 6000);
+  }
+}
+
+dots.forEach((dot, index) => {
+  dot.addEventListener("click", () => {
+    showSlide(index);
+    startSlideshow();
+  });
+});
+
+startSlideshow();
+
+// SCROLL ANIMATIONS
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => observer.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+// NEWSLETTER FRONT-END VALIDATION
+// Connect a mailing-list service before publishing.
+
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterEmail = document.getElementById("newsletterEmail");
+const newsletterStatus = document.getElementById("newsletterStatus");
+
+newsletterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  if (!newsletterEmail.checkValidity()) {
+    newsletterEmail.reportValidity();
+    return;
+  }
+
+  newsletterStatus.textContent =
+    "Thanks for your interest! Please connect a mailing-list service to activate subscriptions.";
+
+  newsletterForm.reset();
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
